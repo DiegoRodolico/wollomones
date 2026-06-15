@@ -1,14 +1,24 @@
 class Wollomon {
-    const nivel = 0
-    const puntosSalud = 0
+    var nivel = 0
+    var puntosSalud = 0
     const property ataques = []
-
+    method consultarPuntosSalud() = puntosSalud
+    method consultarNivel() = nivel
     method puedeAtacar(){
       return puntosSalud > 10
     }
     method aprenderAtaque(nuevoAtaque){
       ataques.add(nuevoAtaque)
     }
+    method atacar(unWollomon){
+      if (self.puedeAtacar())
+      unWollomon.recibeDanio(self)
+      self.efectosPostCombate()
+    } 
+    method recibeDanio(unWollomon){
+       puntosSalud -= unWollomon.danioEfectuado()
+    }
+    method efectosPostCombate()
 }
 class Ataque{
     const danio = 0
@@ -16,6 +26,7 @@ class Ataque{
 }
 class Bicho inherits Wollomon {
     method danioEfectuado() = ataques.sum({a=>a.danio()})
+    override method efectosPostCombate(){nivel += 10}
 }
 class Dragon inherits Wollomon {
     const fuegoInterior = 0
@@ -29,6 +40,7 @@ class Dragon inherits Wollomon {
     method danioMejorAtaque(){
       return ataques.max({a=>a.danio()}).danio()
     }
+    override method efectosPostCombate(){nivel += (fuegoInterior/2)}
 }
 class Electrico inherits Wollomon {
     method estaCargado(){
@@ -38,13 +50,23 @@ class Electrico inherits Wollomon {
       return super() and self.estaCargado()
     }
     method danioEfectuado(){
-      if (self.estaCargado()) ataques.first().danio() else 0
+      if (self.estaCargado()) return ataques.first().danio() else return 0
+    }
+    override method recibeDanio(unWollomon){
+       super(unWollomon)
+       nivel -= 1
+    }
+    override method efectosPostCombate(){
+      if (self.estaCargado()){nivel += 20}
     }
 
 }
 object condicionClimatica {
-  const humedad = 0
+  var humedad = 0
   method humedad() = humedad
+  method setearHumedad(nuevaHumedad){
+      humedad = nuevaHumedad
+  }
 
 }
 class Legendario inherits Dragon {
@@ -52,6 +74,7 @@ class Legendario inherits Dragon {
     override method danioEfectuado() {
       return super() + insignia.bonusInsignia(self)
     }
+    override method efectosPostCombate(){}
 }
 object insigniaRoja{
   method bonusInsignia(unLegendario){

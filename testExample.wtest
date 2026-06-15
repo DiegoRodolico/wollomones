@@ -16,7 +16,57 @@ describe "checkpoint1" {
 }
 
 describe "checkpoint2" {
-
+    test "mecanicas de batalla (electrico vs electrico).0" {
+      const ataqueP1 = new Ataque(danio=30)
+      const ataqueP2 = new Ataque(danio=15)
+      const picachito = new Electrico(nivel=10,ataques=[ataqueP1,ataqueP2],puntosSalud=100)
+      const raichu = new Electrico(nivel=12,puntosSalud=200)
+      condicionClimatica.setearHumedad(98)
+      picachito.atacar(raichu)
+      assert.equals(170, raichu.consultarPuntosSalud())
+    }
+    test "mecanicas de batalla (electrico vs electrico).1" {
+      const ataqueP1 = new Ataque(danio=30)
+      const ataqueP2 = new Ataque(danio=15)
+      const picachito = new Electrico(nivel=10,ataques=[ataqueP1,ataqueP2],puntosSalud=100)
+      const raichu = new Electrico(nivel=12,puntosSalud=200)
+      condicionClimatica.setearHumedad(98)
+      picachito.atacar(raichu)
+      assert.equals(11, raichu.consultarNivel())
+    }
+    test "mecanicas de batalla (electrico vs electrico).3" {
+      const ataqueP1 = new Ataque(danio=30)
+      const ataqueP2 = new Ataque(danio=15)
+      const picachito = new Electrico(nivel=10,ataques=[ataqueP1,ataqueP2],puntosSalud=100)
+      const raichu = new Electrico(nivel=12,puntosSalud=200)
+      condicionClimatica.setearHumedad(98)
+      picachito.atacar(raichu)
+      assert.equals(30, picachito.consultarNivel())
+    }
+    test "mecanicas de batalla (dragon vs bicho).0"{
+      const ataqueD1 = new Ataque(danio=10)
+      const ataqueD2 = new Ataque(danio=25)
+      const dragonait = new Dragon(nivel=20,fuegoInterior=30,ataques=[ataqueD1,ataqueD2],puntosSalud=100)
+      const mantecafly = new Bicho(nivel=5,puntosSalud=100)
+      dragonait.atacar(mantecafly)
+      assert.equals(45, mantecafly.consultarPuntosSalud())
+    }
+    test "mecanicas de batalla (dragon vs bicho).1"{
+      const ataqueD1 = new Ataque(danio=10)
+      const ataqueD2 = new Ataque(danio=25)
+      const dragonait = new Dragon(nivel=20,fuegoInterior=30,ataques=[ataqueD1,ataqueD2])
+      const mantecafly = new Bicho(nivel=5,puntosSalud=100)
+      dragonait.atacar(mantecafly)
+      assert.equals(5, mantecafly.consultarNivel())
+    }
+    test "mecanicas de batalla (dragon vs bicho).2"{
+      const ataqueD1 = new Ataque(danio=10)
+      const ataqueD2 = new Ataque(danio=25)
+      const dragonait = new Dragon(nivel=20,fuegoInterior=30,ataques=[ataqueD1,ataqueD2])
+      const mantecafly = new Bicho(nivel=5,puntosSalud=100)
+      dragonait.atacar(mantecafly)
+      assert.equals(35, dragonait.consultarNivel())
+    }
 
 }
 
