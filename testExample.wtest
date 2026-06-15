@@ -1,6 +1,18 @@
+import example.*
 describe "checkpoint1" {
-
-
+    test "logica de tipos (legendario con insignia)" {
+        const ataque1 = new Ataque(danio=10)
+        const ataque2 = new Ataque(danio=40)
+        const drako = new Legendario(nivel=20,puntosSalud=0,ataques=[ataque1,ataque2],insignia=insigniaRoja,fuegoInterior=25)
+        assert.equals(75, drako.danioEfectuado())
+    }
+    test "logica de tipos (bicho y suma de ataques)"{
+        const ataque1 = new Ataque(danio=5)
+        const ataque2 = new Ataque(danio=10)
+        const ataque3 = new Ataque(danio=2)
+        const katerpi = new Bicho(nivel=15,ataques=[ataque1,ataque2,ataque3])
+        assert.equals(17, katerpi.danioEfectuado())
+    }
 }
 
 describe "checkpoint2" {
