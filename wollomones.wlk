@@ -3,6 +3,7 @@ class Wollomon {
     var puntosSalud = 0
     const property ataques = []
     method consultarPuntosSalud() = puntosSalud
+    method curar(unaCantidad){puntosSalud += unaCantidad}
     method consultarNivel() = nivel
     method puedeAtacar(){
       return puntosSalud > 10
@@ -19,6 +20,7 @@ class Wollomon {
        puntosSalud -= unWollomon.danioEfectuado()
     }
     method efectosPostCombate()
+    method pocaVida() = puntosSalud < 50
 }
 class Ataque{
     const danio = 0

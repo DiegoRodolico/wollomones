@@ -1,4 +1,5 @@
-import example.*
+import torneos.*
+import wollomones.*
 describe "checkpoint1" {
     test "logica de tipos (legendario con insignia)" {
         const ataque1 = new Ataque(danio=10)
@@ -72,5 +73,35 @@ describe "checkpoint2" {
 
 describe "checkpoint3" {
 
-
+  test "logica de torneo (validacion de participantes)" {
+    const escuartol = new Legendario()
+    const picachito = new Electrico()
+    const wulbasaur = new Bicho()
+    const copaDeFuego = new Torneo(wollomones=[picachito,wulbasaur])
+    assert.throwsException({ (copaDeFuego.batallar(picachito,escuartol)) })
+  }
+  test "logica de torneo (dar pocion).0"{
+    const picachito = new Legendario(puntosSalud=40)
+    const wulbasaur = new Electrico(puntosSalud=70)
+    const charmanda = new Bicho(puntosSalud=49)
+    const copaMaravilla = new Torneo(wollomones=[picachito,wulbasaur,charmanda])
+    copaMaravilla.darPocion()
+    assert.equals(60, picachito.consultarPuntosSalud())
+  }
+    test "logica de torneo (dar pocion).1" {
+    const picachito = new Legendario(puntosSalud=40)
+    const wulbasaur = new Electrico(puntosSalud=70)
+    const charmanda = new Bicho(puntosSalud=49)
+    const copaMaravilla = new Torneo(wollomones=[picachito,wulbasaur,charmanda])
+    copaMaravilla.darPocion()
+    assert.equals(70, wulbasaur.consultarPuntosSalud())
+    }
+      test "logica de torneo (dar pocion).2" {
+    const picachito = new Legendario(puntosSalud=40)
+    const wulbasaur = new Electrico(puntosSalud=70)
+    const charmanda = new Bicho(puntosSalud=49)
+    const copaMaravilla = new Torneo(wollomones=[picachito,wulbasaur,charmanda])
+    copaMaravilla.darPocion()
+    assert.equals(69, charmanda.consultarPuntosSalud())
+    }
 }
